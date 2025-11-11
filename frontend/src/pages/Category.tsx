@@ -6,7 +6,10 @@ const Category = () => {
   const { id } = useParams();
 
   const filteredProducts = id
-    ? products.filter(p => p.category.toLowerCase() === id.toLowerCase())
+    ? products.filter(p => {
+        const category = categories.find(c => c.id === id);
+        return category && p.category.toLowerCase() === category.name.toLowerCase();
+      })
     : products;
 
   const currentCategory = id

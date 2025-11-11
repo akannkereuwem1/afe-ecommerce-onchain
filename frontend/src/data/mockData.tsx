@@ -5,6 +5,7 @@ export const categories = [
   { id: 'woodwork', name: 'Woodwork', icon: '🪵' },
   { id: 'fabric', name: 'Fabric', icon: '🧵' },
   { id: 'readymade', name: 'Ready-made', icon: '👕' },
+  { id: 'ekongnke', name: 'Ekong Nke', icon: '📜' },
 ];
 
 export const products = [
@@ -87,6 +88,50 @@ export const products = [
     image: 'https://images.pexels.com/photos/6444186/pexels-photo-6444186.jpeg?auto=compress&cs=tinysrgb&w=800',
     description: 'Elegant crochet table runner to add charm to your dining space. Machine washable and durable.',
     tags: ['crochet', 'home', 'decor', 'table'],
+  },
+  {
+    id: '9',
+    name: 'Ibibio Traditional Riddles Collection',
+    seller: 'Eka Stories',
+    category: 'Ekong Nke',
+    price: 5000,
+    image: 'https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=800',
+    description: 'A collection of traditional Ibibio riddles passed down through generations. Includes audio recordings of native speakers reciting each riddle with explanations.',
+    tags: ['riddles', 'oral tradition', 'ibibio', 'culture'],
+    audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+  },
+  {
+    id: '10',
+    name: 'Poems of the Ancestors',
+    seller: 'Mfon Poetry',
+    category: 'Ekong Nke',
+    price: 7500,
+    image: 'https://images.pexels.com/photos/159866/books-book-pages-read-literature-159866.jpeg?auto=compress&cs=tinysrgb&w=800',
+    description: 'Beautifully recited traditional poems honoring Ibibio ancestors. Each poem tells a story of wisdom, courage, and cultural heritage. Includes both written text and audio narration.',
+    tags: ['poems', 'ancestors', 'tradition', 'heritage'],
+    audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+  },
+  {
+    id: '11',
+    name: 'Wisdom Riddles: The Path of Understanding',
+    seller: 'Usen Wisdom',
+    category: 'Ekong Nke',
+    price: 6000,
+    image: 'https://images.pexels.com/photos/159751/book-address-book-learning-learn-159751.jpeg?auto=compress&cs=tinysrgb&w=800',
+    description: 'A curated collection of wisdom riddles that teach life lessons through metaphor and storytelling. Perfect for learning Ibibio language and culture.',
+    tags: ['wisdom', 'riddles', 'learning', 'language'],
+    audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+  },
+  {
+    id: '12',
+    name: 'Evening Tales: Poems and Riddles',
+    seller: 'Ada Narratives',
+    category: 'Ekong Nke',
+    price: 8000,
+    image: 'https://images.pexels.com/photos/415071/pexels-photo-415071.jpeg?auto=compress&cs=tinysrgb&w=800',
+    description: 'A beautiful compilation of evening poems and riddles traditionally shared around the fire. Includes atmospheric audio recordings with background sounds.',
+    tags: ['evening', 'tales', 'stories', 'community'],
+    audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
   },
 ];
 
