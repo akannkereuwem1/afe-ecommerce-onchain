@@ -8,6 +8,7 @@ import Shop from './pages/Shop';
 import NotFound from './pages/NotFound';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
+import HelpWidget from './components/HelpWidget';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <HelpWidget />
     </div>
   );
 }

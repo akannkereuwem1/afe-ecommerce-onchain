@@ -192,7 +192,7 @@ const Home = () => {
             <span className="relative inline-block overflow-hidden h-[1.2em]">
               <span
                 key={currentWordIndex}
-                className="inline-block text-[#FF6B35] drop-shadow-[0_0_20px_rgba(255,107,53,0.5)] bg-transparent animate-slide-up"
+                className="inline-block text-primary drop-shadow-[0_0_20px_rgba(255,152,21,0.5)] bg-transparent animate-slide-up"
               >
                 {rotatingWords[currentWordIndex]}
               </span>
@@ -205,7 +205,7 @@ const Home = () => {
           </p>
           <Link
             to="/category"
-            className="inline-flex items-center gap-2 bg-[#FF6B35] hover:bg-[#FF8C42] text-white px-8 py-4 rounded-lg font-display font-semibold transition-all transform hover:scale-105 shadow-[0_4px_20px_rgba(255,107,53,0.4)] text-lg"
+            className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg font-display font-semibold transition-all transform hover:scale-105 shadow-[0_4px_20px_rgba(255,152,21,0.4)] text-lg"
           >
             Explore Categories
             <ArrowRight className="h-5 w-5" />
@@ -227,15 +227,10 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-bgdark py-20 px-4 relative overflow-hidden">
-        {/* Decorative background elements */}
-        <div className="absolute inset-0 opacity-5 dark:opacity-10">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary rounded-full blur-3xl"></div>
-        </div>
-        
+      {/* Shop by Category Section - Decentraland Style 3D Tunnel */}
+      <section className="bg-gray-50 dark:bg-black py-20 px-4 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-12">
+          <div className="text-center mb-16">
             <h2 className="font-display text-5xl md:text-6xl font-bold text-black dark:text-white mb-4">
               Shop by Category
             </h2>
@@ -244,73 +239,78 @@ const Home = () => {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {categories.map((category, index) => {
-              // Get a sample product image for this category
-              const categoryProduct = products.find(p => 
-                p.category.toLowerCase() === category.name.toLowerCase()
-              );
-              const categoryImage = categoryProduct?.image || 'https://images.pexels.com/photos/1457847/pexels-photo-1457847.jpeg?auto=compress&cs=tinysrgb&w=800';
-              
-              // Category-specific gradient colors
-              const gradients = {
-                'Jewellery': 'from-purple-600/80 via-pink-600/80 to-rose-600/80',
-                'Crochet': 'from-orange-500/80 via-amber-500/80 to-yellow-500/80',
-                'Raffia': 'from-green-600/80 via-emerald-600/80 to-teal-600/80',
-                'Woodwork': 'from-amber-700/80 via-orange-700/80 to-red-700/80',
-                'Fabric': 'from-blue-600/80 via-indigo-600/80 to-purple-600/80',
-                'Ready-made': 'from-cyan-500/80 via-blue-500/80 to-indigo-500/80',
-                'Ekong Nke': 'from-violet-600/80 via-purple-600/80 to-fuchsia-600/80',
-              };
-              
-              const gradient = gradients[category.name as keyof typeof gradients] || 'from-primary/80 via-primary/80 to-primary/80';
-              
-              return (
-                <Link
-                  key={category.id}
-                  to={`/category/${category.id}`}
-                  className="group relative h-64 md:h-80 rounded-2xl overflow-hidden cursor-pointer transform transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl"
-                  style={{
-                    animationDelay: `${index * 100}ms`,
-                  }}
-                >
-                  {/* Background Image */}
-                  <div className="absolute inset-0">
-                    <img
-                      src={categoryImage}
-                      alt={category.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    {/* Gradient Overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${gradient} dark:opacity-90 transition-opacity duration-500 group-hover:opacity-95`}></div>
-                  </div>
-                  
-                  {/* Glassmorphism Content */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 backdrop-blur-sm">
-                    <div className="text-7xl md:text-8xl mb-4 transform transition-all duration-500 group-hover:scale-125 group-hover:rotate-12 filter drop-shadow-2xl">
-                      {category.icon}
+          {/* 3D Tunnel Grid Container */}
+          <div className="category-tunnel-container" style={{
+            perspective: '1200px',
+            perspectiveOrigin: 'center center',
+          }}>
+            <div className="category-tunnel-grid" style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '24px',
+              transformStyle: 'preserve-3d',
+            }}>
+              {categories.map((category, index) => {
+                // Get a sample product image for this category
+                const categoryProduct = products.find(p => 
+                  p.category.toLowerCase() === category.name.toLowerCase()
+                );
+                const categoryImage = categoryProduct?.image || 'https://images.pexels.com/photos/1457847/pexels-photo-1457847.jpeg?auto=compress&cs=tinysrgb&w=800';
+                
+                // Calculate depth based on position for tunnel effect
+                const col = index % 3;
+                const centerCol = 1; // Middle column
+                const depth = Math.abs(col - centerCol) * 50; // Depth offset
+                const scale = 1 - (Math.abs(col - centerCol) * 0.1); // Scale down items away from center
+                
+                return (
+                  <Link
+                    key={category.id}
+                    to={`/category/${category.id}`}
+                    className="category-frame group"
+                    style={{
+                      transform: `translateZ(${-depth}px) scale(${scale})`,
+                      transition: 'transform 0.3s ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.transform = `translateZ(${-depth + 30}px) scale(${scale * 1.05})`;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.transform = `translateZ(${-depth}px) scale(${scale})`;
+                    }}
+                  >
+                    {/* Golden Border Frame */}
+                    <div className="category-frame-border bg-white dark:bg-black" style={{
+                      border: '2px solid var(--color-primary)',
+                      padding: '2px',
+                      position: 'relative',
+                      overflow: 'hidden',
+                    }}>
+                      {/* Product Image */}
+                      <div className="relative" style={{ aspectRatio: '4/3' }}>
+                        <img
+                          src={categoryImage}
+                          alt={category.name}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        {/* Dark overlay for text readability */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                        
+                        {/* Category Name */}
+                        <div className="absolute bottom-0 left-0 right-0 p-4">
+                          <div className="flex items-center gap-3">
+                            <span className="text-3xl">{category.icon}</span>
+                            <h3 className="font-display font-bold text-xl text-white drop-shadow-lg">
+                              {category.name}
+                            </h3>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    
-                    {/* Glass card effect */}
-                    <div className="bg-white/20 dark:bg-black/30 backdrop-blur-md rounded-xl px-6 py-3 border border-white/30 dark:border-white/10 transform transition-all duration-500 group-hover:bg-white/30 dark:group-hover:bg-black/40 group-hover:scale-105">
-                      <h3 className="font-display font-bold text-2xl md:text-3xl text-white drop-shadow-lg text-center">
-                        {category.name}
-                      </h3>
-                    </div>
-                    
-                    {/* Hover reveal arrow */}
-                    <div className="absolute bottom-6 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
-                      <ArrowRight className="h-6 w-6 text-white drop-shadow-lg animate-pulse" />
-                    </div>
-                  </div>
-                  
-                  {/* Shine effect on hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-1000"></div>
-                  </div>
-                </Link>
-              );
-            })}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -329,18 +329,21 @@ const Home = () => {
       </section>
 
       {/* Testimonials Section - Decentraland Style */}
-      <section className="bg-gray-900 dark:bg-gray-950 py-20 px-4 relative overflow-hidden">
+      <section className="bg-gray-50 dark:bg-black py-20 px-4 relative overflow-hidden">
         {/* Stripe Pattern Background */}
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px)',
+        <div className="absolute inset-0 opacity-5 dark:opacity-5" style={{
+          backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.05) 10px, rgba(0,0,0,0.05) 20px)',
+        }}></div>
+        <div className="absolute inset-0 opacity-5 dark:hidden" style={{
+          backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.05) 10px, rgba(0,0,0,0.05) 20px)',
         }}></div>
         
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Title with orange accent */}
           <div className="mb-12 text-center">
             <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-              <span className="text-[#FF6B35]">What</span>{' '}
-              <span className="text-white">Àfè creators say</span>
+              <span className="text-primary">What</span>{' '}
+              <span className="text-black dark:text-white">Àfè creators say</span>
             </h2>
           </div>
 
@@ -432,7 +435,7 @@ const Home = () => {
               // Color interpolation (orange for active, gray for others)
               const isActive = distance === 0;
               const color = isActive 
-                ? '#FF6B35' 
+                ? '#ff9815' 
                 : `rgba(107, 114, 128, ${opacity})`;
               
               return (
@@ -474,17 +477,17 @@ const Home = () => {
       </section>
 
       {/* FAQ Section - Decentraland Style */}
-      <section id="faq" className="bg-gray-900 dark:bg-gray-950 py-20 px-4 relative overflow-hidden">
+      <section id="faq" className="bg-gray-50 dark:bg-black py-20 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto relative px-8 md:px-12">
           {/* Decorative Corner Elements - Shorter and further away */}
-          <div className="absolute -top-8 -left-8 w-8 h-8 border-l-2 border-t-2 border-white/20"></div>
-          <div className="absolute -top-8 -right-8 w-8 h-8 border-r-2 border-t-2 border-white/20"></div>
-          <div className="absolute -bottom-8 -left-8 w-8 h-8 border-l-2 border-b-2 border-white/20"></div>
-          <div className="absolute -bottom-8 -right-8 w-8 h-8 border-r-2 border-b-2 border-white/20"></div>
+          <div className="absolute -top-8 -left-8 w-8 h-8 border-l-2 border-t-2 border-black/20 dark:border-white/20"></div>
+          <div className="absolute -top-8 -right-8 w-8 h-8 border-r-2 border-t-2 border-black/20 dark:border-white/20"></div>
+          <div className="absolute -bottom-8 -left-8 w-8 h-8 border-l-2 border-b-2 border-black/20 dark:border-white/20"></div>
+          <div className="absolute -bottom-8 -right-8 w-8 h-8 border-r-2 border-b-2 border-black/20 dark:border-white/20"></div>
 
           {/* Title */}
           <div className="text-center mb-12">
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
               Frequently Asked Questions
             </h2>
           </div>
@@ -496,20 +499,22 @@ const Home = () => {
                 key={faq.id}
                 className={`rounded-lg transition-all duration-300 ${
                   openFaq === faq.id
-                    ? 'bg-gradient-to-r from-purple-600/80 via-purple-500/80 to-purple-600/80'
-                    : 'bg-gray-800 hover:bg-gray-700'
+                    ? 'bg-gradient-to-r from-secondary/80 via-secondary/70 to-secondary/80'
+                    : 'bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                 }`}
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
                   className="w-full px-6 py-5 flex items-center justify-between text-left group"
                 >
-                  <span className="font-display font-semibold text-white text-lg pr-4">
+                  <span className={`font-display font-semibold text-lg pr-4 ${
+                    openFaq === faq.id ? 'text-white' : 'text-black dark:text-white'
+                  }`}>
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 text-white transition-transform duration-300 flex-shrink-0 ${
-                      openFaq === faq.id ? 'rotate-180' : ''
+                    className={`h-5 w-5 transition-transform duration-300 flex-shrink-0 ${
+                      openFaq === faq.id ? 'text-white rotate-180' : 'text-black dark:text-white'
                     }`}
                   />
                 </button>
@@ -529,7 +534,7 @@ const Home = () => {
             {faqsToShow < faqs.length && (
               <button
                 onClick={() => setFaqsToShow(Math.min(faqsToShow + 2, faqs.length))}
-                className="px-8 py-3 border-2 border-white/30 text-white rounded-lg font-display font-semibold hover:bg-white/10 transition-colors"
+                className="px-8 py-3 border-2 border-black/30 dark:border-white/30 text-black dark:text-white rounded-lg font-display font-semibold hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
               >
                 SEE MORE
               </button>

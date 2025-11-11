@@ -5,10 +5,11 @@
 @theme {
   --color-primary: #ff9815;
   --color-secondary: #1d0074;
+  --color-black: #000000;
   --color-bglight: #FAFAFA;
   --color-bgdark: #0F1115;
-  --font-body: "Bebas Neue", sans-serif;
-  --font-display: "Montserrat", sans-serif;
+  --font-body: "Bebas Neue", "BEBAS", sans-serif;
+  --font-display: "Inter", "Nohemi", sans-serif;
 
   
 }
@@ -135,4 +136,36 @@ section video {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+/* Category Tunnel 3D Effect */
+.category-tunnel-container {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+.category-tunnel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  transform-style: preserve-3d;
+}
+
+.category-frame {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.category-frame-border {
+  border: 2px solid var(--color-primary);
+  background: var(--color-black);
+  padding: 2px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 152, 21, 0.3);
+}
+
+.category-frame:hover .category-frame-border {
+  box-shadow: 0 0 30px rgba(255, 152, 21, 0.6);
+  border-color: var(--color-primary);
 }

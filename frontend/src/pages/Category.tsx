@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { products, categories } from '../data/mockData';
-import { ArrowRight } from 'lucide-react';
 
 const Category = () => {
   const { id } = useParams();
@@ -17,17 +16,6 @@ const Category = () => {
     ? categories.find(c => c.id === id)
     : null;
 
-  // Category-specific gradient colors
-  const categoryGradients = {
-    'Jewellery': 'from-purple-500 via-pink-500 to-rose-500',
-    'Crochet': 'from-orange-400 via-amber-400 to-yellow-400',
-    'Raffia': 'from-green-500 via-emerald-500 to-teal-500',
-    'Woodwork': 'from-amber-600 via-orange-600 to-red-600',
-    'Fabric': 'from-blue-500 via-indigo-500 to-purple-500',
-    'Ready-made': 'from-cyan-400 via-blue-400 to-indigo-400',
-    'Ekong Nke': 'from-violet-500 via-purple-500 to-fuchsia-500',
-  };
-
   return (
     <div className="min-h-screen bg-bglight dark:bg-bgdark py-8 px-4">
       <div className="max-w-7xl mx-auto">
@@ -42,44 +30,33 @@ const Category = () => {
               </p>
             </div>
 
-            {/* Innovative Category Display - Horizontal Gradient Bars */}
-            <div className="space-y-3 mb-16">
+            {/* Category Display - Vertical Image Cards (her-age.com style) */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 mb-16">
               {categories.map((category) => {
-                const gradient = categoryGradients[category.name as keyof typeof categoryGradients] || 'from-primary via-primary to-primary';
+                // Get a sample product image for this category
+                const categoryProduct = products.find(p => 
+                  p.category.toLowerCase() === category.name.toLowerCase()
+                );
+                const categoryImage = categoryProduct?.image || 'https://images.pexels.com/photos/1457847/pexels-photo-1457847.jpeg?auto=compress&cs=tinysrgb&w=800';
                 
                 return (
                   <Link
                     key={category.id}
                     to={`/category/${category.id}`}
-                    className="group relative block overflow-hidden rounded-xl transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl"
+                    className="group block"
                   >
-                    {/* Gradient Background Bar */}
-                    <div className={`bg-gradient-to-r ${gradient} p-6 md:p-8 flex items-center justify-between`}>
-                      {/* Left side - Icon and Name */}
-                      <div className="flex items-center gap-4 md:gap-6">
-                        <div className="text-5xl md:text-6xl transform transition-transform duration-500 group-hover:scale-125 group-hover:rotate-12 filter drop-shadow-lg">
-                          {category.icon}
-                        </div>
-                        <div>
-                          <h3 className="font-display font-bold text-2xl md:text-3xl text-white drop-shadow-lg">
-                            {category.name}
-                          </h3>
-                          <p className="font-display text-white/80 text-sm md:text-base mt-1">
-                            Explore {category.name.toLowerCase()} collection
-                          </p>
-                        </div>
-                      </div>
-                      
-                      {/* Right side - Arrow */}
-                      <div className="opacity-0 group-hover:opacity-100 transform translate-x-[-20px] group-hover:translate-x-0 transition-all duration-500">
-                        <ArrowRight className="h-8 w-8 text-white drop-shadow-lg" />
-                      </div>
+                    {/* Vertical Image Card */}
+                    <div className="relative aspect-[3/4] bg-gray-100 dark:bg-gray-800 overflow-hidden mb-3">
+                      <img
+                        src={categoryImage}
+                        alt={category.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
                     </div>
-                    
-                    {/* Shine effect on hover */}
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-1000"></div>
-                    </div>
+                    {/* Category Name */}
+                    <h3 className="font-display font-medium text-sm md:text-base text-black dark:text-white text-center uppercase tracking-wide">
+                      {category.name}
+                    </h3>
                   </Link>
                 );
               })}

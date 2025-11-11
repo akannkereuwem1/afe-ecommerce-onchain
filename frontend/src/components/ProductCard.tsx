@@ -30,11 +30,6 @@ const ProductCard = ({ id, image, image2, name, seller, price, audio }: ProductC
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="relative mb-2">
-        {/* Ready to Ship Label */}
-        <div className="absolute top-0 left-0 z-10 bg-white text-black text-xs font-medium px-2 py-1">
-          Ready to Ship
-        </div>
-        
         {/* Product Image Container */}
         <div className="aspect-square bg-gray-100 dark:bg-gray-800 overflow-hidden relative">
           {/* Primary Image */}
@@ -64,7 +59,7 @@ const ProductCard = ({ id, image, image2, name, seller, price, audio }: ProductC
           >
             <Heart
               className={`h-4 w-4 transition-colors ${
-                isFavorite ? 'fill-red-500 text-red-500' : 'text-gray-700'
+                isFavorite ? 'fill-primary text-primary' : 'text-gray-700'
               }`}
             />
           </button>
