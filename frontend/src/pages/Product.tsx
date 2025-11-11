@@ -1,12 +1,46 @@
 import { useSearchParams, Link } from 'react-router-dom';
-import { Tag, ShoppingCart, Heart } from 'lucide-react';
+import { Tag, ShoppingCart, Heart, Music, Play, Pause } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
 import { products, comments } from '../data/mockData';
 
 const Product = () => {
   const [searchParams] = useSearchParams();
   const productId = searchParams.get('id');
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const product = products.find(p => p.id === productId) || products[0];
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const updateProgress = () => {
+      if (audio.duration) {
+        setProgress((audio.currentTime / audio.duration) * 100);
+      }
+    };
+
+    audio.addEventListener('timeupdate', updateProgress);
+    audio.addEventListener('loadedmetadata', updateProgress);
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateProgress);
+      audio.removeEventListener('loadedmetadata', updateProgress);
+    };
+  }, [product.audio]);
+
+  const toggleAudio = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-bglight dark:bg-bgdark py-8 px-4">
@@ -19,12 +53,52 @@ const Product = () => {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-          <div className="aspect-square bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="w-full h-full object-cover"
-            />
+          <div className="space-y-4">
+            <div className="aspect-square bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            {product.audio && (
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Music className="h-5 w-5 text-primary" />
+                  <h3 className="font-display font-semibold text-lg text-black dark:text-white">
+                    Audio Recording
+                  </h3>
+                </div>
+                <audio
+                  ref={audioRef}
+                  src={product.audio}
+                  onEnded={() => setIsPlaying(false)}
+                  className="hidden"
+                />
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={toggleAudio}
+                    className="flex items-center justify-center w-12 h-12 rounded-full bg-primary hover:bg-primary/90 text-white transition-colors"
+                  >
+                    {isPlaying ? (
+                      <Pause className="h-5 w-5" />
+                    ) : (
+                      <Play className="h-5 w-5 ml-1" />
+                    )}
+                  </button>
+                  <div className="flex-1">
+                    <div className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-primary transition-all"
+                        style={{
+                          width: `${progress}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           <div>

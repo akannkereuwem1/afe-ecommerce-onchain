@@ -1,42 +1,89 @@
 import { Link } from 'react-router-dom';
+import { Music, Heart } from 'lucide-react';
+import { useState } from 'react';
 
 interface ProductCardProps {
   id: string;
   image: string;
+  image2?: string;
   name: string;
   seller: string;
-  category: string;
   price: number;
+  audio?: string;
 }
 
-const ProductCard = ({ id, image, name, seller, category, price }: ProductCardProps) => {
+const ProductCard = ({ id, image, image2, name, seller, price, audio }: ProductCardProps) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsFavorite(!isFavorite);
+  };
+
   return (
     <Link
       to={`/product?id=${id}`}
-      className="group bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+      className="group block"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="aspect-square bg-gray-200 dark:bg-gray-700 overflow-hidden">
-        <img
-          src={image}
-          alt={name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-        />
-      </div>
-      <div className="p-4">
-        <h3 className="font-display font-semibold text-lg text-black dark:text-white mb-1 truncate">
-          {name}
-        </h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-          by {seller}
-        </p>
-        <div className="flex items-center justify-between mt-2">
-          <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full">
-            {category}
-          </span>
-          <span className="font-semibold text-black dark:text-white">
-            ₦{price.toLocaleString()}
-          </span>
+      <div className="relative mb-2">
+        {/* Product Image Container */}
+        <div className="aspect-square bg-gray-100 dark:bg-gray-800 overflow-hidden relative">
+          {/* Primary Image */}
+          <img
+            src={image}
+            alt={name}
+            className={`w-full h-full object-cover transition-opacity duration-500 ${
+              isHovered && image2 ? 'opacity-0 absolute inset-0' : 'opacity-100'
+            }`}
+          />
+          {/* Secondary Image (shown on hover) */}
+          {image2 && (
+            <img
+              src={image2}
+              alt={`${name} - alternate view`}
+              className={`w-full h-full object-cover transition-opacity duration-500 ${
+                isHovered ? 'opacity-100' : 'opacity-0 absolute inset-0'
+              }`}
+            />
+          )}
+          
+          {/* Heart Icon */}
+          <button
+            onClick={handleFavoriteClick}
+            className="absolute top-2 right-2 z-20 bg-white/90 hover:bg-white rounded-full p-2 transition-all duration-200"
+            aria-label="Add to favorites"
+          >
+            <Heart
+              className={`h-4 w-4 transition-colors ${
+                isFavorite ? 'fill-primary text-primary' : 'text-gray-700'
+              }`}
+            />
+          </button>
+          
+          {/* Audio Badge */}
+          {audio && (
+            <div className="absolute bottom-2 right-2 bg-black/50 backdrop-blur-sm rounded-full p-2 z-10">
+              <Music className="h-4 w-4 text-white" />
+            </div>
+          )}
         </div>
+      </div>
+      
+      {/* Product Info */}
+      <div className="text-left">
+        <p className="text-sm font-medium text-black dark:text-white mb-1">
+          {seller}
+        </p>
+        <p className="text-sm text-gray-700 dark:text-gray-300 mb-2 line-clamp-2">
+          {name}
+        </p>
+        <p className="text-sm font-semibold text-black dark:text-white">
+          ₦{price.toLocaleString()}
+        </p>
       </div>
     </Link>
   );

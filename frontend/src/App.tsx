@@ -6,7 +6,12 @@ import Category from './pages/Category';
 import Product from './pages/Product';
 import Shop from './pages/Shop';
 import NotFound from './pages/NotFound';
+import SellerOnboard from './pages/SellerOnboard';
+import SellerDashboard from './pages/SellerDashboard';
+import VerifySellers from './pages/Admin/VerifySellers';
 import NavBar from './components/NavBar';
+import Footer from './components/Footer';
+import HelpWidget from './components/HelpWidget';
 
 function App() {
   return (
@@ -20,8 +25,13 @@ function App() {
         <Route path="/product" element={<Product />} />
         <Route path="/about" element={<About />} />
         <Route path="/searchres" element={<SearchResults />} />
+        <Route path="/seller/onboard" element={<SellerOnboard />} />
+        <Route path="/seller/dashboard/*" element={<SellerDashboard />} />
+        <Route path="/admin/verify-sellers" element={<VerifySellers />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
+      <HelpWidget />
     </div>
   );
 }
