@@ -19,14 +19,14 @@ import {
   MapPin
 } from "lucide-react";
 
-// Placeholder components - will be implemented in next phases
-const Products = () => <div className="p-8"><h2 className="text-2xl font-bold mb-4">Products</h2><p>Product management coming soon...</p></div>;
-const Analytics = () => <div className="p-8"><h2 className="text-2xl font-bold mb-4">Analytics</h2><p>Analytics dashboard coming soon...</p></div>;
-const Royalties = () => <div className="p-8"><h2 className="text-2xl font-bold mb-4">Royalties</h2><p>Royalty claims coming soon...</p></div>;
-const Orders = () => <div className="p-8"><h2 className="text-2xl font-bold mb-4">Orders</h2><p>Order management coming soon...</p></div>;
-const Messages = () => <div className="p-8"><h2 className="text-2xl font-bold mb-4">Messages</h2><p>Messaging system coming soon...</p></div>;
-const SettingsPage = () => <div className="p-8"><h2 className="text-2xl font-bold mb-4">Settings</h2><p>Settings page coming soon...</p></div>;
-const AddProduct = () => <div className="p-8"><h2 className="text-2xl font-bold mb-4">Add Product</h2><p>Product upload form coming soon...</p></div>;
+// Import page components
+import Products from './Products';
+import Analytics from './Analytics';
+import Royalties from './Royalties';
+import Orders from './Orders';
+import Messages from './Messages';
+import SettingsPage from './Settings';
+import AddProduct from './AddProduct';
 
 const SellerDashboard = () => {
   const { address, isConnected } = useWallet();

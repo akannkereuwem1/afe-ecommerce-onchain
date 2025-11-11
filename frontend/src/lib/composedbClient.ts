@@ -21,17 +21,17 @@ let compositeDefinition: any = null;
  * Create ComposeDB client instance
  * Requires authenticated DID for write operations
  * 
- * @param did - Authenticated DID instance
+ * @param did - Authenticated DID instance (can be empty object for read-only)
  * @returns ComposeDB client instance
  */
-export function createComposeDBClient(did: DID): ComposeClient {
+export function createComposeDBClient(did: DID | any): ComposeClient {
   if (!compositeDefinition) {
     console.warn('Composite definition not set. Please deploy composite first.');
     // Return a client with empty definition - will need to be updated after composite deployment
   }
 
   return new ComposeClient({
-    ceramic: ceramicClient,
+    ceramic: ceramicClient as any, // Type assertion to handle version mismatch
     definition: compositeDefinition,
   });
 }
@@ -55,8 +55,9 @@ export async function authenticateWithEthereum(
   const resolver = getKeyResolver();
   
   // Create and authenticate DID
+  // Use type assertion to handle provider type mismatch
   const did = new DID({
-    provider: authProvider,
+    provider: authProvider as any,
     resolver,
   });
   

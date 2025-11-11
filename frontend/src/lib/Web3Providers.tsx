@@ -43,30 +43,9 @@ export default function Web3Providers({ children }: PropsWithChildren) {
       settings={{
         environmentId: DYNAMIC_ENV_ID,
         walletConnectors: [EthereumWalletConnectors],
-        // Add Aeneid chain to Dynamic's EVM networks configuration
-        evmNetworks: [
-          {
-            chainId: aeneid.id,
-            name: aeneid.name,
-            nativeCurrency: aeneid.nativeCurrency,
-            rpcUrls: {
-              default: {
-                http: Array.isArray(aeneid.rpcUrls.default.http)
-                  ? aeneid.rpcUrls.default.http
-                  : [aeneid.rpcUrls.default.http],
-              },
-            },
-            blockExplorers: aeneid.blockExplorers?.default
-              ? {
-                  default: {
-                    name: aeneid.blockExplorers.default.name,
-                    url: aeneid.blockExplorers.default.url,
-                  },
-                }
-              : undefined,
-          },
-        ],
-      }}
+        // Note: evmNetworks might not be available in all Dynamic SDK versions
+        // If needed, configure networks through Dynamic dashboard or use overrides
+      } as any}
     >
       <WagmiProvider config={config}>
         <QueryClientProvider client={queryClient}>

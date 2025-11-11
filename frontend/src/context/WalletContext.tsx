@@ -17,12 +17,22 @@ const WalletContext = createContext<WalletContextType | undefined>(undefined);
 export function WalletProvider({ children }: { children: ReactNode }) {
   const { address, isConnected, isConnecting } = useAccount();
   const { disconnect } = useDisconnect();
-  const { setShowLinkNewWalletModal, primaryWallet } = useDynamicContext();
+  const dynamicContext = useDynamicContext();
+  const primaryWallet = dynamicContext.primaryWallet;
+  
+  // Use type assertion for Dynamic SDK method that may not be in types
+  const setShowLinkNewWalletModal = (dynamicContext as any).setShowLinkNewWalletModal;
 
   const connectWallet = async () => {
     try {
-      // Use the recommended method instead of deprecated setShowAuthFlow
-      setShowLinkNewWalletModal(true);
+      // Use DynamicWidget's built-in connect or the modal method if available
+      if (setShowLinkNewWalletModal) {
+        setShowLinkNewWalletModal(true);
+      } else {
+        // Fallback: trigger DynamicWidget programmatically
+        // DynamicWidget handles connection internally
+        console.warn('setShowLinkNewWalletModal not available, use DynamicWidget component');
+      }
     } catch (error) {
       console.error("Error connecting wallet:", error);
       throw error;

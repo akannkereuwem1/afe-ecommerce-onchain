@@ -24,11 +24,8 @@ export default defineConfig({
     }),
   ],
   define: {
-    'process.env': {},
+    'process.env': '{}',
     global: 'globalThis',
-    // Mock dotenv for browser - it's a Node.js module and shouldn't be used in browser
-    'require("dotenv")': '{}',
-    'require("dotenv/config")': '{}',
   },
   resolve: {
     alias: {
