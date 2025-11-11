@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useDarkMode } from '../context/DarkModeContext';
 import { Moon, Sun, ChevronDown, Store, Gift, Home } from 'lucide-react';
 import SearchBar from './SearchBar';
@@ -11,6 +11,16 @@ const NavBar = () => {
   const { dark, setDark } = useDarkMode();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
@@ -156,39 +166,43 @@ const NavBar = () => {
       </nav>
 
       {/* Secondary Navigation Bar - Below main nav, centered under search bar */}
-      <div className="hidden lg:block w-full border-b border-gray-200 dark:border-gray-700 bg-bglight dark:bg-bgdark">
+      <div className={`hidden lg:block w-full sticky top-[64px] z-40 transition-all duration-300 text-black dark:text-white ${
+        isScrolled 
+          ? 'bg-bglight/80 dark:bg-bgdark/80 backdrop-blur-md' 
+          : 'bg-bglight dark:bg-bgdark'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="flex items-center justify-center gap-6 py-2 overflow-x-auto">
             <Link
+              to="/"
+              className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0 text-black dark:text-white"
+            >
+              <Home className="h-4 w-4" />
+              <span>Home Favourites</span>
+            </Link>
+            <Link
               to="/shop"
-              className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0"
+              className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0 text-black dark:text-white"
             >
               <Store className="h-4 w-4" />
               <span>Discover Shops</span>
             </Link>
             <Link
               to="/"
-              className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0"
+              className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0 text-black dark:text-white"
             >
               <Gift className="h-4 w-4" />
               <span>Gifts</span>
             </Link>
             <Link
-              to="/"
-              className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0"
-            >
-              <Home className="h-4 w-4" />
-              <span>Home Favourites</span>
-            </Link>
-            <Link
               to="/category"
-              className="px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0"
+              className="px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0 text-black dark:text-white"
             >
               Trending Now
             </Link>
             <Link
               to="/category/ekongnke"
-              className="px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0"
+              className="px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap shrink-0 text-black dark:text-white"
             >
               Ekong Nke
             </Link>
