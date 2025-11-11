@@ -7,6 +7,7 @@ import Product from './pages/Product';
 import Shop from './pages/Shop';
 import NotFound from './pages/NotFound';
 import NavBar from './components/NavBar';
+import Footer from './components/Footer';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/searchres" element={<SearchResults />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </div>
   );
 }

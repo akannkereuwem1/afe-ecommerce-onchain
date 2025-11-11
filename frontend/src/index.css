@@ -126,3 +126,13 @@ section video {
 .category-card-3d:hover {
   transform: rotateY(5deg) rotateX(-5deg) translateZ(20px);
 }
+
+/* Scrollable testimonial cards */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
