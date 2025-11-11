@@ -1,0 +1,82 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer circle border -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="#FF6B35" stroke-width="8"/>
+  
+  <!-- Eight radial U-shaped elements arranged around center -->
+  <!-- Each U: base horizontal bar with two vertical strokes ending in horizontal feet -->
+  
+  <!-- Top (0 degrees) -->
+  <g transform="translate(100, 100)">
+    <!-- Base horizontal bar -->
+    <rect x="-10" y="-70" width="20" height="8" fill="#FF6B35"/>
+    <!-- Left vertical stroke with foot -->
+    <rect x="-10" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="-12" y="-45" width="8" height="4" fill="#FF6B35"/>
+    <!-- Right vertical stroke with foot -->
+    <rect x="4" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="4" y="-45" width="8" height="4" fill="#FF6B35"/>
+  </g>
+  
+  <!-- Top Right (45 degrees) -->
+  <g transform="translate(100, 100) rotate(45)">
+    <rect x="-10" y="-70" width="20" height="8" fill="#FF6B35"/>
+    <rect x="-10" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="-12" y="-45" width="8" height="4" fill="#FF6B35"/>
+    <rect x="4" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="4" y="-45" width="8" height="4" fill="#FF6B35"/>
+  </g>
+  
+  <!-- Right (90 degrees) -->
+  <g transform="translate(100, 100) rotate(90)">
+    <rect x="-10" y="-70" width="20" height="8" fill="#FF6B35"/>
+    <rect x="-10" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="-12" y="-45" width="8" height="4" fill="#FF6B35"/>
+    <rect x="4" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="4" y="-45" width="8" height="4" fill="#FF6B35"/>
+  </g>
+  
+  <!-- Bottom Right (135 degrees) -->
+  <g transform="translate(100, 100) rotate(135)">
+    <rect x="-10" y="-70" width="20" height="8" fill="#FF6B35"/>
+    <rect x="-10" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="-12" y="-45" width="8" height="4" fill="#FF6B35"/>
+    <rect x="4" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="4" y="-45" width="8" height="4" fill="#FF6B35"/>
+  </g>
+  
+  <!-- Bottom (180 degrees) -->
+  <g transform="translate(100, 100) rotate(180)">
+    <rect x="-10" y="-70" width="20" height="8" fill="#FF6B35"/>
+    <rect x="-10" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="-12" y="-45" width="8" height="4" fill="#FF6B35"/>
+    <rect x="4" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="4" y="-45" width="8" height="4" fill="#FF6B35"/>
+  </g>
+  
+  <!-- Bottom Left (225 degrees) -->
+  <g transform="translate(100, 100) rotate(225)">
+    <rect x="-10" y="-70" width="20" height="8" fill="#FF6B35"/>
+    <rect x="-10" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="-12" y="-45" width="8" height="4" fill="#FF6B35"/>
+    <rect x="4" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="4" y="-45" width="8" height="4" fill="#FF6B35"/>
+  </g>
+  
+  <!-- Left (270 degrees) -->
+  <g transform="translate(100, 100) rotate(270)">
+    <rect x="-10" y="-70" width="20" height="8" fill="#FF6B35"/>
+    <rect x="-10" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="-12" y="-45" width="8" height="4" fill="#FF6B35"/>
+    <rect x="4" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="4" y="-45" width="8" height="4" fill="#FF6B35"/>
+  </g>
+  
+  <!-- Top Left (315 degrees) -->
+  <g transform="translate(100, 100) rotate(315)">
+    <rect x="-10" y="-70" width="20" height="8" fill="#FF6B35"/>
+    <rect x="-10" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="-12" y="-45" width="8" height="4" fill="#FF6B35"/>
+    <rect x="4" y="-70" width="6" height="25" fill="#FF6B35"/>
+    <rect x="4" y="-45" width="8" height="4" fill="#FF6B35"/>
+  </g>
+</svg>

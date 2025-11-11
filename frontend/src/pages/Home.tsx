@@ -3,8 +3,12 @@ import { ArrowRight, Star, ChevronDown } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { products, categories, testimonials, faqs } from '../data/mockData';
 import { useState, useEffect, useRef } from 'react';
+import { useWallet } from '../context/WalletContext';
 
 const Home = () => {
+  // Wallet connection
+  const { isConnected, connectWallet } = useWallet();
+  
   // Get trending products - mix of regular products and Ekong Nke
   const ekongNkeProducts = products.filter(p => p.category === 'Ekong Nke');
   const regularProducts = products.filter(p => p.category !== 'Ekong Nke');
@@ -559,9 +563,21 @@ const Home = () => {
           <p className="font-display text-lg text-gray-700 dark:text-gray-300 mb-8">
             Are you an artisan? Showcase your crafts and reach customers across Nigeria.
           </p>
-          <button className="bg-secondary hover:bg-secondary/90 text-white px-8 py-3 rounded-lg font-display font-semibold transition-colors">
-            Become a Seller
-          </button>
+          {isConnected ? (
+            <Link
+              to="/seller/onboard"
+              className="inline-block bg-secondary hover:bg-secondary/90 text-white px-8 py-3 rounded-lg font-display font-semibold transition-colors"
+            >
+              Become a Seller
+            </Link>
+          ) : (
+            <button
+              onClick={connectWallet}
+              className="bg-secondary hover:bg-secondary/90 text-white px-8 py-3 rounded-lg font-display font-semibold transition-colors"
+            >
+              Become a Seller
+            </button>
+          )}
         </div>
       </section>
     </div>

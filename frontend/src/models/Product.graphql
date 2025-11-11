@@ -1,0 +1,21 @@
+type Product @createModel(description: "Product listing") {
+  # Product Info
+  title: String! @string(minLength: 1, maxLength: 200)
+  description: String @string(maxLength: 2000)
+  imageCid: String! @string(maxLength: 200)
+  image2Cid: String @string(maxLength: 200)
+  audioCid: String @string(maxLength: 200)
+  price: Float!
+  category: String @string(maxLength: 100)
+  
+  # Seller Relation
+  sellerWalletAddress: String! @string(minLength: 42, maxLength: 42) @index
+  
+  # Story Protocol
+  storyIpId: String @string(maxLength: 200) # Story Protocol IP Asset ID
+  
+  # Metadata
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+

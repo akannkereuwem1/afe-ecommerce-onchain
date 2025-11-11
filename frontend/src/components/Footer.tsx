@@ -1,6 +1,10 @@
 import { useState } from 'react';
+import { useDarkMode } from '../context/DarkModeContext';
+import lightModeLogo from "../assets/Afe Brand Assets/MainLogo.png";
+import darkModeLogo from "../assets/Afe Brand Assets/MainLogoDark.png";
 
 const Footer = () => {
+  const { dark } = useDarkMode();
   const [email, setEmail] = useState('');
 
   const handleSubscribe = (e: React.FormEvent) => {
@@ -18,7 +22,13 @@ const Footer = () => {
           {/* Left Column - Stay Updated */}
           <div>
             <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">Stay updated with</p>
-            <h3 className="font-display text-3xl font-bold mb-6">Àfè</h3>
+            <div className="mb-6">
+              <img 
+                src={dark ? darkModeLogo : lightModeLogo} 
+                alt="Àfè" 
+                className="h-10 md:h-12 object-contain"
+              />
+            </div>
             <form onSubmit={handleSubscribe} className="w-full max-w-2xl mb-6">
               <div className="relative">
                 <input

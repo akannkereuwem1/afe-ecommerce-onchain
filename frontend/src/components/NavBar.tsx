@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useDarkMode } from '../context/DarkModeContext';
-import { Moon, Sun, ChevronDown, Store, Gift, Home } from 'lucide-react';
+import { useWallet } from '../context/WalletContext';
+import { Moon, Sun, ChevronDown, Store, Gift, Home, Wallet, LogOut } from 'lucide-react';
+import { DynamicWidget } from '@dynamic-labs/sdk-react-core';
 import SearchBar from './SearchBar';
 import { categories } from '../data/mockData';
 import lightModeLogo from "../assets/Afe Brand Assets/MainLogo.png"
@@ -9,8 +11,10 @@ import darkModeLogo from "../assets/Afe Brand Assets/MainLogoDark.png"
 
 const NavBar = () => {
   const { dark, setDark } = useDarkMode();
+  const { isConnected, address, connectWallet, disconnectWallet, isConnecting } = useWallet();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const [isWalletMenuOpen, setIsWalletMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -21,6 +25,21 @@ const NavBar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close wallet menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (isWalletMenuOpen && !target.closest('.wallet-menu-container')) {
+        setIsWalletMenuOpen(false);
+      }
+    };
+
+    if (isWalletMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => document.removeEventListener('mousedown', handleClickOutside);
+    }
+  }, [isWalletMenuOpen]);
 
   return (
     <>
@@ -77,12 +96,51 @@ const NavBar = () => {
 
           {/* Right side actions */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <button
-              className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium"
-              aria-label="Sign in"
-            >
-              Sign in
-            </button>
+            {isConnected && address ? (
+              <div className="relative wallet-menu-container">
+                <button
+                  onClick={() => setIsWalletMenuOpen(!isWalletMenuOpen)}
+                  className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium"
+                  aria-label="Wallet menu"
+                >
+                  <Wallet className="h-4 w-4" />
+                  <span className="hidden xl:inline">
+                    {address.slice(0, 6)}...{address.slice(-4)}
+                  </span>
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+                {isWalletMenuOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-50">
+                    <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Connected Wallet</p>
+                      <p className="text-sm font-mono text-black dark:text-white break-all">{address}</p>
+                    </div>
+                    <div className="px-2 py-1">
+                      <DynamicWidget />
+                    </div>
+                    <button
+                      onClick={() => {
+                        disconnectWallet();
+                        setIsWalletMenuOpen(false);
+                      }}
+                      className="w-full flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-sm text-red-600 dark:text-red-400"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      Disconnect
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button
+                onClick={connectWallet}
+                disabled={isConnecting}
+                className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                aria-label="Sign in"
+              >
+                {isConnecting ? 'Connecting...' : 'Sign in'}
+              </button>
+            )}
             <button
               className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
               onClick={() => setDark(!dark)}
@@ -154,12 +212,36 @@ const NavBar = () => {
                   <span>{dark ? "Light Mode" : "Dark Mode"}</span>
                 </button>
               </div>
-              <button
-                className="mx-4 px-4 py-3 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Sign in
-              </button>
+              {isConnected && address ? (
+                <div className="mx-4 space-y-2">
+                  <div className="px-4 py-3 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Connected Wallet</p>
+                    <p className="text-sm font-mono text-black dark:text-white break-all">{address}</p>
+                  </div>
+                  <DynamicWidget />
+                  <button
+                    onClick={() => {
+                      disconnectWallet();
+                      setIsMenuOpen(false);
+                    }}
+                    className="w-full px-4 py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors font-medium flex items-center justify-center gap-2"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Disconnect
+                  </button>
+                </div>
+              ) : (
+                <button
+                  className="mx-4 px-4 py-3 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                  onClick={() => {
+                    connectWallet();
+                    setIsMenuOpen(false);
+                  }}
+                  disabled={isConnecting}
+                >
+                  {isConnecting ? 'Connecting...' : 'Sign in'}
+                </button>
+              )}
             </div>
           </div>
         )}

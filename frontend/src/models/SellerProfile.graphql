@@ -1,0 +1,23 @@
+type SellerProfile @createModel(description: "Seller profile on Àfè marketplace") {
+  # Identity
+  walletAddress: String! @string(minLength: 42, maxLength: 42) @index
+  
+  # Profile Info
+  name: String! @string(minLength: 1, maxLength: 100)
+  location: String @string(maxLength: 200)
+  bio: String @string(maxLength: 1000)
+  avatarCid: String @string(maxLength: 200)
+  
+  # Verification
+  verificationVideoCid: String @string(maxLength: 200)
+  isVerified: Boolean! @defaultValue(value: false)
+  verificationBadgeIpId: String @string(maxLength: 200) # Story Protocol IP Asset ID
+  
+  # Story Protocol
+  spgNftContractAddress: String @string(maxLength: 200) # Seller's SPG NFT collection
+  
+  # Metadata
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
