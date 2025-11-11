@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { useDarkMode } from '../context/DarkModeContext';
 import SearchBar from './SearchBar';
+import lightModeLogo from "../assets/Afe Brand Assets/MainLogo.png"
+import darkModeLogo from "../assets/Afe Brand Assets/MainLogoDark.png"
 
 const NavBar = () => {
   const { dark, setDark } = useDarkMode();
@@ -11,9 +13,8 @@ const NavBar = () => {
   return (
     <nav className='w-full py-4 px-4 md:px-6 bg-bglight dark:bg-bgdark text-black dark:text-white shadow-sm'>
       <div className="max-w-7xl mx-auto flex flex-row items-center justify-between font-display">
-        <Link to="/" className="shrink-0 flex items-center gap-2">
-          <ShoppingBag className="h-8 w-8 text-primary" />
-          <span className="text-xl md:text-2xl font-bold">AfeMarket</span>
+        <Link to="/" className="shrink-0 flex items-center ml-4">
+          <img src={dark? darkModeLogo: lightModeLogo} alt="" />
         </Link>
 
         <div className="hidden lg:flex items-center gap-6">
