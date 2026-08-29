@@ -1,0 +1,17 @@
+{
+  "name": "afe-ecommerce-onchain",
+  "install": "cd frontend && pnpm install --frozen-lockfile",
+  "terminals": [
+    {
+      "name": "vite-dev",
+      "command": "cd frontend && pnpm dev --host",
+      "description": "Vite dev server for the AfeMarket frontend (http://localhost:5173)."
+    }
+  ],
+  "ports": [
+    {
+      "name": "vite",
+      "port": 5173
+    }
+  ]
+}

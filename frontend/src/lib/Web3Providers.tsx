@@ -28,14 +28,35 @@ if (!DYNAMIC_ENV_ID) {
   console.warn("VITE_DYNAMIC_ENVIRONMENT_ID not set. Wallet connection will fail.");
 }
 
+// Wagmi + React Query are always mounted so wallet-aware hooks (useAccount,
+// useWalletClient, ...) have a provider even when Dynamic is not configured.
+// The Dynamic connector is only added once an environment id is available.
+function WagmiTree({
+  children,
+  withDynamicConnector,
+}: PropsWithChildren<{ withDynamicConnector?: boolean }>) {
+  return (
+    <WagmiProvider config={config}>
+      <QueryClientProvider client={queryClient}>
+        {withDynamicConnector ? (
+          <DynamicWagmiConnector>{children}</DynamicWagmiConnector>
+        ) : (
+          children
+        )}
+      </QueryClientProvider>
+    </WagmiProvider>
+  );
+}
+
 /**
  * Web3 Providers wrapper for Dynamic wallet and Wagmi
  * Provides wallet connection capabilities with social login support
  */
 export default function Web3Providers({ children }: PropsWithChildren) {
   if (!DYNAMIC_ENV_ID) {
-    // Fallback: render children without wallet providers if Dynamic not configured
-    return <>{children}</>;
+    // Dynamic not configured: still provide Wagmi so wallet hooks work in a
+    // disconnected state instead of crashing the app.
+    return <WagmiTree>{children}</WagmiTree>;
   }
 
   return (
@@ -47,13 +68,7 @@ export default function Web3Providers({ children }: PropsWithChildren) {
         // If needed, configure networks through Dynamic dashboard or use overrides
       } as any}
     >
-      <WagmiProvider config={config}>
-        <QueryClientProvider client={queryClient}>
-          <DynamicWagmiConnector>
-            {children}
-          </DynamicWagmiConnector>
-        </QueryClientProvider>
-      </WagmiProvider>
+      <WagmiTree withDynamicConnector>{children}</WagmiTree>
     </DynamicContextProvider>
   );
 }
